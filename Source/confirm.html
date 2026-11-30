@@ -38,53 +38,5 @@
 
     </div>
 
-
-    <script>
-
-        // Get booking details
-
-        let booking = JSON.parse(
-            localStorage.getItem("rentigoBooking")
-        );
-
-
-        if (booking) {
-
-            document.getElementById("bookingId").innerText =
-                "REN" + Date.now();
-
-            document.getElementById("customerName").innerText =
-                booking.name;
-
-            document.getElementById("vehicleName").innerText =
-                booking.vehicle;
-
-            document.getElementById("pickupDate").innerText =
-                booking.pickup;
-
-            document.getElementById("dropDate").innerText =
-                booking.drop;
-
-            document.getElementById("location").innerText =
-                booking.location;
-
-            document.getElementById("days").innerText =
-                booking.days;
-
-            document.getElementById("total").innerText =
-                booking.total;
-
-        }
-
-        else {
-
-            alert("No booking details found!");
-
-            window.location.href = "main.html";
-
-        }
-
-    </script>
-
 </body>
 </html>

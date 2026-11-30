@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rentigo - Booking Confirmed</title>
+
+    <link rel="stylesheet" href="confirm.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1><span class="renti">Renti</span>Go</h1>
+
+        <div class="confirmation">
+
+            <div class="check">✓</div>
+
+            <h2>Booking Confirmed!</h2>
+
+            <p>Your vehicle has been successfully booked.</p>
+
+            <p class="message">
+                Thank you for choosing Rentigo!
+                Have a safe journey.
+            </p>
+
+            <button onclick="window.location.href='main.html'">
+                Back to Vehicles
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Get booking details
+
+        let booking = JSON.parse(
+            localStorage.getItem("rentigoBooking")
+        );
+
+
+        if (booking) {
+
+            document.getElementById("bookingId").innerText =
+                "REN" + Date.now();
+
+            document.getElementById("customerName").innerText =
+                booking.name;
+
+            document.getElementById("vehicleName").innerText =
+                booking.vehicle;
+
+            document.getElementById("pickupDate").innerText =
+                booking.pickup;
+
+            document.getElementById("dropDate").innerText =
+                booking.drop;
+
+            document.getElementById("location").innerText =
+                booking.location;
+
+            document.getElementById("days").innerText =
+                booking.days;
+
+            document.getElementById("total").innerText =
+                booking.total;
+
+        }
+
+        else {
+
+            alert("No booking details found!");
+
+            window.location.href = "main.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

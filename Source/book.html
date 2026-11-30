@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rentigo - Book Your Ride</title>
+
+    <link rel="stylesheet" href="book.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <button class="back-btn" onclick="window.location.href='main.html'">
+            &#8592; Back to Vehicles
+        </button>
+
+        <div class="heading">
+            <h1>Book Your Ride</h1>
+            <p>Just a few details before your journey begins.</p>
+        </div>
+
+        <div class="booking-form">
+
+            <h2>Booking Details</h2>
+
+            <form id="bookingForm" action="./confirm.html" method="get">
+
+                <label>Full Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter your name" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone"
+                    placeholder="Enter your phone number"
+                    pattern="[0-9]{10}" required>
+
+                <label>Select Vehicle</label>
+
+                <select id="vehicleName" required>
+                    <option value="">Select a vehicle</option>
+                    <option value="Mahindra Scorpio">Mahindra Scorpio</option>
+                    <option value="Mahindra Thar">Mahindra Thar</option>
+                    <option value="Maruti Swift Dzire">Maruti Swift Dzire</option>
+                    <option value="Hyundai Creta">Hyundai Creta</option>
+                    <option value="Toyota Fortuner">Toyota Fortuner</option>
+                    <option value="Maruti Baleno">Maruti Baleno</option>
+                    <option value="Bajaj Pulsar NS200">Bajaj Pulsar NS200</option>
+                    <option value="Hero Glamour">Hero Glamour</option>
+                    <option value="Royal Enfield Classic 350">Royal Enfield Classic 350</option>
+                    <option value="TVS Apache RTR 160">TVS Apache RTR 160</option>
+                    <option value="Honda Shine">Honda Shine</option>
+                    <option value="Hero Splendor Plus">Hero Splendor Plus</option>
+                </select>
+
+                <label>Price Per Day</label>
+                <input type="text" id="vehiclePrice" readonly>
+
+                <div class="date-row">
+
+                    <div>
+                        <label>Pickup Date</label>
+                        <input type="date" id="pickupDate" required>
+                    </div>
+
+                    <div>
+                        <label>Return Date</label>
+                        <input type="date" id="dropDate" required>
+                    </div>
+
+                </div>
+
+                <label>Pickup Location</label>
+                <input type="text" id="location"
+                    placeholder="Enter pickup location" required>
+
+                <label>Number of Days</label>
+                <input type="number" id="days" readonly>
+
+                <label>Total Fare</label>
+                <input type="text" id="totalFare" readonly>
+
+                <button type="submit" class="confirm">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+const prices = {
+    "Mahindra Scorpio": 3500,
+    "Mahindra Thar": 3000,
+    "Maruti Swift Dzire": 1800,
+    "Hyundai Creta": 2500,
+    "Toyota Fortuner": 5500,
+    "Maruti Baleno": 1500,
+    "Bajaj Pulsar NS200": 900,
+    "Hero Glamour": 600,
+    "Royal Enfield Classic 350": 1200,
+    "TVS Apache RTR 160": 800,
+    "Honda Shine": 550,
+    "Hero Splendor Plus": 500
+};
+
+
+// Correct HTML elements
+const vehicle = document.getElementById("vehicleName");
+const priceField = document.getElementById("vehiclePrice");
+
+const pickup = document.getElementById("pickupDate");
+const drop = document.getElementById("dropDate");
+
+
+// Automatically get selected vehicle
+const selectedVehicle = localStorage.getItem("vehicleName");
+
+if (selectedVehicle) {
+    vehicle.value = selectedVehicle;
+}
+
+
+// Show vehicle price
+function updatePrice() {
+
+    let selected = vehicle.value;
+
+    if (prices[selected] !== undefined) {
+        priceField.value = "₹" + prices[selected] + " / day";
+    } else {
+        priceField.value = "";
+    }
+
+    calculateFare();
+}
+
+vehicle.addEventListener("change", updatePrice);
+
+
+// Date settings
+let today = new Date();
+let todayString = today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+pickup.min = todayString;
+drop.min = todayString;
+
+
+pickup.addEventListener("change", function() {
+
+    drop.min = pickup.value;
+
+    if (drop.value && drop.value <= pickup.value) {
+        drop.value = "";
+    }
+
+    calculateFare();
+
+});
+
+drop.addEventListener("change", calculateFare);
+
+
+// Calculate total fare
+function calculateFare() {
+
+    if (pickup.value && drop.value &&
+        drop.value > pickup.value && prices[vehicle.value] !== undefined) {
+
+        let start = new Date(pickup.value);
+        let end = new Date(drop.value);
+
+        let totalDays = Math.round(
+            (end - start) / (1000 * 60 * 60 * 24)
+        );
+
+        let total = totalDays * prices[vehicle.value];
+
+        document.getElementById("days").value = totalDays;
+
+        document.getElementById("totalFare").value = "₹" + total;
+
+    } else {
+
+        document.getElementById("days").value = "";
+        document.getElementById("totalFare").value = "";
+
+    }
+
+}
+
+
+// Confirm booking
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+    window.location.href="./confirm.html";
+
+});
+
+
+// Automatically display price on page load
+updatePrice();
+
+</script>
+
+</body>
+</html>
